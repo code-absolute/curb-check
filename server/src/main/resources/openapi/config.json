@@ -1,0 +1,8 @@
+{
+  "basePackage": "tech.codeabsolute.curbcheck",
+  "packageName": "tech.codeabsolute.curbcheck",
+  "apiPackage": "tech.codeabsolute.curbcheck.api",
+  "modelPackage": "tech.codeabsolute.curbcheck.models",
+  "library": "ktor",
+  "useTags": true
+}

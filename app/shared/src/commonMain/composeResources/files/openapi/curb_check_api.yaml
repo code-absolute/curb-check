@@ -1,0 +1,224 @@
+openapi: "3.1.0"
+info:
+  title: Curb Check API
+  description: API for Curb Check
+  version: 1.0.0
+servers:
+  - url: /
+paths:
+  /:
+    get:
+      summary: Hello World
+      operationId: getHelloWorld
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HelloWorld"
+
+  /segments:
+    post:
+      summary: Get street segments in bounding box
+      operationId: getStreetSegments
+      requestBody:
+        required: true
+        description: Bounding box for segments
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BoundingBoxRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StreetSegmentsResponse"
+
+components:
+  schemas:
+    HelloWorld:
+      type: object
+      properties:
+        text:
+          type: string
+
+    BoundingBoxRequest:
+      type: object
+      required:
+        - coordinates
+      properties:
+        coordinates:
+          type: array
+          items:
+            type: number
+            format: double
+
+    StreetSegmentsResponse:
+      type: object
+      required:
+        - featureCollection
+        - streetSegments
+      properties:
+        featureCollection:
+          type: string
+        streetSegments:
+          type: array
+          items:
+            $ref: "#/components/schemas/StreetSegmentResponse"
+
+    StreetSegmentResponse:
+      type: object
+      properties:
+        streetId:
+          type: string
+        streetName:
+          type: string
+        lineString:
+          $ref: "#/components/schemas/LineStringResponse"
+        parkingSigns:
+          type: array
+          items:
+            $ref: "#/components/schemas/ParkingSignResponse"
+      required:
+        - streetId
+        - streetName
+        - lineString
+        - parkingSigns
+
+    ParkingSignResponse:
+      type: object
+      properties:
+        schedule:
+          type: string
+        coordinates:
+          $ref: "#/components/schemas/PositionResponse"
+      required:
+        - schedule
+        - coordinates
+
+    LineStringResponse:
+      type: object
+      properties:
+        coordinates:
+          type: array
+          items:
+            $ref: "#/components/schemas/PositionResponse"
+      required:
+        - coordinates
+
+    PositionResponse:
+      type: object
+      properties:
+        longitude:
+          type: number
+          format: double
+        latitude:
+          type: number
+          format: double
+      required:
+        - longitude
+        - latitude
+
+#    FeatureCollection:
+#      description: GeoJson FeatureCollection object
+#      allOf:
+#        - $ref: '#/components/schemas/GeoJsonObject'
+#        - type: object
+#          required:
+#            - features
+#          properties:
+#            features:
+#              type: array
+#              items:
+#                $ref: '#/components/schemas/Feature'
+#
+#    Feature:
+#      description: GeoJSon Feature object
+#      allOf:
+#        - $ref: '#/components/schemas/GeoJsonObject'
+#        - type: object
+#          required:
+#            - geometry
+#            - properties
+#          properties:
+#            geometry:
+#              allOf:
+#                - nullable: true
+#                - $ref: '#/components/schemas/Geometry'
+#            properties:
+#              type: object
+#              nullable: true
+#            id:
+#              oneOf:
+#                - type: number
+#                - type: string
+#
+#    Geometry:
+#      description: >
+#        Abstract type for all GeoJSon object except Feature and
+#        FeatureCollection
+#      allOf:
+#        - $ref: '#/components/schemas/GeoJsonObject'
+#        - type: object
+#          properties:
+#            type:
+#              type: string
+#              enum:
+#                - Point
+#                - MultiPoint
+#                - LineString
+#                - MultiLineString
+#                - Polygon
+#                - MultiPolygon
+#                - GeometryCollection
+#          required:
+#            - type
+#          discriminator:
+#            propertyName: type
+#
+#    GeoJsonObject:
+#      description: >
+#        GeoJSon object
+#        The coordinate reference system for all GeoJSON coordinates is a
+#        geographic coordinate reference system, using the World Geodetic System
+#        1984 (WGS 84) datum, with longitude and latitude units of decimal
+#        degrees.
+#        This is equivalent to the coordinate reference system identified by the
+#        Open Geospatial Consortium (OGC) URN
+#        An OPTIONAL third-position element SHALL be the height in meters above
+#        or below the WGS 84 reference ellipsoid.
+#        In the absence of elevation values, applications sensitive to height or
+#        depth SHOULD interpret positions as being at local ground or sea level.
+#      type: object
+#      properties:
+#        type:
+#          type: string
+#          enum:
+#            - Feature
+#            - FeatureCollection
+#            - Point
+#            - MultiPoint
+#            - LineString
+#            - MultiLineString
+#            - Polygon
+#            - MultiPolygon
+#            - GeometryCollection
+#        bbox:
+#          description: >
+#            A GeoJSON object MAY have a member named "bbox" to include
+#            information on the coordinate range for its Geometries, Features, or
+#            FeatureCollections. The value of the bbox member MUST be an array of
+#            length 2*n where n is the number of dimensions represented in the
+#            contained geometries, with all axes of the most southwesterly point
+#            followed by all axes of the more northeasterly point. The axes order
+#            of a bbox follows the axes order of geometries.
+#          type: array
+#          items:
+#            type: number
+#      required:
+#        - type
+#      discriminator:
+#        propertyName: type
