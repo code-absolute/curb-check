@@ -1,0 +1,19 @@
+[1] borough=Le Plateau-Mont-Royal poles=7727 panels=12781 duplicate-coordinate groups=0  (0.35s)
+[2] sides=6806 trc=3415  (1.72s)
+[3] snapped=7721 unmatched=6 ambiguous=343 low_conf=27  (7.53s)
+    snap distance m: p50=2.4 p90=4.8 p95=5.4 p99=17.1 max=96.5  >10m=97 >20m=74 >30m=21
+[4] end clusters=2011 continuation joins=144 gap p50=0.0m p90=9.8m max=23.1m  (7.56s)
+[4b] chains=6662 sizes=[(1, 6548), (2, 100), (3, 8), (4, 4), (9, 2)]  (7.56s)
+[5] segments=14287  (0.04s)
+[6] compass: pair=14263 fallback=24; opposite width p50=8.0m p99=10.0m max=67.1m  (0.08s)
+[7] panels=12781  arrow-0 attachments=12625 expected=12625  unresolved-arrow segments=6987  (0.09s)
+[8] all bbox segments: n=14287 total=686.1 km  length p10 8.1 p50 29.6 p90 103.6 p99 309.2 max 2241.2
+    borough-attributed (chain has a pole): n=9862 total=250.0 km p50 21.7 p90 47.3 max 523.5
+    attributed segments: no pole at all=15 (0.5 km), >=1 pole=9847 (249.5 km), unresolved arrow=6987 (167.3 km)
+    multi-panel poles=4316 (max 4 panels); clipped-to-end=147; merged-into-neighbour=0
+    boundary kinds: [('pole', 15102), ('end', 13324), ('gap', 148)]
+    segments with a named cross street at an end: 4401 / 9862
+    unmatched poles: [('150387', None), ('150388', None), ('150385', None), ('150384', None), ('150386', None), ('150383', None)]
+    low-confidence (>30m, <=100m): [('150379', 96.3), ('220822', 31.6), ('150409', 87.8), ('97803', 68.5), ('148418', 34.8), ('149037', 45.2), ('128163', 31.4), ('97813', 82.5), ('148417', 34.6), ('150410', 93.3)]
+[9] wrote out/Le_Plateau-Mont-Royal.geojson (22014 features)  (0.39s)
+[10] total 9.90s

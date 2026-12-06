@@ -1,0 +1,20 @@
+[1] borough=Outremont poles=1679 panels=3753 duplicate-coordinate groups=0  (0.35s)
+[2] sides=2227 trc=1119  (1.65s)
+[3] snapped=1679 unmatched=0 ambiguous=82 low_conf=8  (1.51s)
+    snap distance m: p50=3.0 p90=4.9 p95=6.3 p99=18.5 max=83.6  >10m=27 >20m=16 >30m=8
+[4] end clusters=703 continuation joins=100 gap p50=0.0m p90=9.5m max=24.7m  (1.52s)
+[4b] chains=2129 sizes=[(1, 2047), (2, 74), (3, 4), (4, 2), (6, 2)]  (1.52s)
+[5] segments=3816  (0.01s)
+[6] compass: pair=3805 fallback=11; opposite width p50=8.0m p99=10.0m max=67.1m  (0.58s)
+[7] panels=3753  arrow-0 attachments=6681 expected=6681  unresolved-arrow segments=537  (0.00s)
+[8] all bbox segments: n=3816 total=236.0 km  length p10 9.5 p50 40.1 p90 132.6 p99 338.5 max 1453.7
+    borough-attributed (chain has a pole): n=2301 total=76.9 km p50 28.8 p90 60.1 max 268.7
+    attributed segments: no pole at all=1 (0.1 km), >=1 pole=2300 (76.8 km), unresolved arrow=537 (13.8 km)
+    multi-panel poles=946 (max 7 panels); clipped-to-end=24; merged-into-neighbour=0
+    boundary kinds: [('end', 4258), ('pole', 3288), ('gap', 86)]
+    polygon 'Outremont': n=2458 total=86.8 km; no pole at all=189 (12.7 km); unresolved=528 (13.2 km)
+    pole-attribution vs polygon: in-borough segments missed by pole rule=188 (12.6 km); pole-attributed outside polygon=31 (2.7 km)
+    segments with a named cross street at an end: 1232 / 2301
+    unmatched poles: []
+    low-confidence (>30m, <=100m): [('230621', 34.8), ('186304', 80.8), ('186441', 32.9), ('230573', 34.2), ('230622', 34.5), ('218901', 36.1), ('273280', 40.1), ('186305', 83.6)]
+[10] total 3.77s

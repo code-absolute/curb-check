@@ -1,0 +1,20 @@
+[1] borough=Ville-Marie poles=9277 panels=13288 duplicate-coordinate groups=0  (0.36s)
+[2] sides=9795 trc=4913  (2.00s)
+[3] snapped=9271 unmatched=6 ambiguous=599 low_conf=56  (9.84s)
+    snap distance m: p50=2.3 p90=5.0 p95=6.0 p99=19.5 max=98.9  >10m=167 >20m=92 >30m=50
+[4] end clusters=2942 continuation joins=402 gap p50=0.0m p90=0.0m max=24.2m  (9.88s)
+[4b] chains=9393 sizes=[(1, 9101), (2, 220), (3, 48), (4, 18), (5, 4)]  (9.89s)
+[5] segments=18587  (0.13s)
+[6] compass: pair=18548 fallback=39; opposite width p50=8.0m p99=10.1m max=78.2m  (3.57s)
+[7] panels=13288  arrow-0 attachments=14147 expected=14147  unresolved-arrow segments=6671  (0.02s)
+[8] all bbox segments: n=18587 total=918.2 km  length p10 7.6 p50 28.5 p90 108.3 p99 306.8 max 3114.6
+    borough-attributed (chain has a pole): n=12250 total=314.8 km p50 20.8 p90 48.9 max 500.7
+    attributed segments: no pole at all=20 (0.8 km), >=1 pole=12230 (314.0 km), unresolved arrow=6671 (152.1 km)
+    multi-panel poles=3418 (max 4 panels); clipped-to-end=208; merged-into-neighbour=0
+    boundary kinds: [('end', 18786), ('pole', 18066), ('gap', 322)]
+    polygon 'Ville-Marie': n=13835 total=442.2 km; no pole at all=1630 (131.4 km); unresolved=6667 (151.6 km)
+    pole-attribution vs polygon: in-borough segments missed by pole rule=1610 (130.6 km); pole-attributed outside polygon=25 (3.1 km)
+    segments with a named cross street at an end: 5955 / 12250
+    unmatched poles: [('108555', None), ('108551', None), ('108557', None), ('215588', None), ('108556', None), ('215589', None)]
+    low-confidence (>30m, <=100m): [('173546', 34.2), ('176139', 52.6), ('273637', 38.9), ('120705', 36.1), ('104087', 32.5), ('161334', 70.7), ('161337', 58.9), ('102264', 32.8), ('104355', 43.4), ('97455', 41.3)]
+[10] total 15.67s
