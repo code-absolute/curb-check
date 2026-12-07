@@ -433,5 +433,5 @@ Prototype scripts (standard-library Python, not shipped): `corpus.py <extract.cs
 the parse, `classify.py` assigns classification and families, `make_report.py` renders
 this file. The corpus is rebuilt from a fresh SIGNALEC extract; counts must come from the
 extract, not from SPEC/GLOSSARY prose (which record a different snapshot). The extract
-checked into server/src/main/resources predates the 2026-12-07 download used here, so
-regenerating from it yields fewer texts.
+is fetched on demand with scripts/fetch-signalisation.sh; this corpus was built from the
+2026-12-07 download, so a later regeneration may contain more texts.

@@ -18,6 +18,12 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
 
+tasks.register<Exec>("fetchSignalisation") {
+    group = "data"
+    description = "Download the latest SIGNALEC parking-sign inventory CSV."
+    commandLine(rootProject.file("scripts/fetch-signalisation.sh").absolutePath)
+}
+
 tasks.withType<KotlinCompile>().configureEach {
     exclude("**/AppMain.kt")
 }

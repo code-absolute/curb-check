@@ -29,3 +29,6 @@ GoogleService-Info.plist
 *.jks
 *.keystore
 *.p12
+
+# downloaded data extracts - fetch with scripts/fetch-signalisation.sh
+server/src/main/resources/signalisation_stationnement.csv

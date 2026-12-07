@@ -11,7 +11,8 @@ class CsvFileReaderImpl : CsvFileReader {
 
     override fun read(): List<LinkedHashMap<String, String>> {
 
-        val file = this::class.java.classLoader.getResource(filePath).file
+        val file = this::class.java.classLoader.getResource(filePath)?.file
+            ?: error("$filePath is not on the classpath. Run scripts/fetch-signalisation.sh (or ./gradlew :server:fetchSignalisation) first.")
 
         val rows = reader.readAllFromFile(file).asSequence()
         return rows.withHeader().toList()

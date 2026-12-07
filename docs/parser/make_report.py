@@ -219,8 +219,8 @@ w('Prototype scripts (standard-library Python, not shipped): `corpus.py <extract
 w('the parse, `classify.py` assigns classification and families, `make_report.py` renders')
 w('this file. The corpus is rebuilt from a fresh SIGNALEC extract; counts must come from the')
 w('extract, not from SPEC/GLOSSARY prose (which record a different snapshot). The extract')
-w('checked into server/src/main/resources predates the 2026-12-07 download used here, so')
-w('regenerating from it yields fewer texts.')
+w('is fetched on demand with scripts/fetch-signalisation.sh; this corpus was built from the')
+w('2026-12-07 download, so a later regeneration may contain more texts.')
 
 out = HERE / 'parser-strategy.md'
 out.write_text('\n'.join(lines) + '\n')
