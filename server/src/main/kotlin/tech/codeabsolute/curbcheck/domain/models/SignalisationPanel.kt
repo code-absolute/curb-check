@@ -1,0 +1,13 @@
+package tech.codeabsolute.curbcheck.domain.models
+
+data class SignalisationPanel(
+    val poleId: Long,
+    val panelId: Long,
+    val position: Int,
+    val text: String,
+    val code: String,
+    val arrowCode: Int,
+    val borough: String?,
+    val longitude: Double,
+    val latitude: Double,
+)

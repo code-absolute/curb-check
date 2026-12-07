@@ -10,33 +10,33 @@ import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.turf.measurement.distance
 import org.maplibre.spatialk.units.extensions.inMeters
 import tech.codeabsolute.curbcheck.containsPoint
-import tech.codeabsolute.curbcheck.domain.CsvFileReader
 import tech.codeabsolute.curbcheck.domain.GeoJsonFileReader
 import tech.codeabsolute.curbcheck.domain.models.StreetSegment
 import tech.codeabsolute.curbcheck.domain.services.GreetingService
 import tech.codeabsolute.curbcheck.models.HelloWorld
+import tech.codeabsolute.curbcheck.repositories.SignalisationDatasetRepository
 import tech.codeabsolute.curbcheck.repositories.StreetSegmentsRepository
 
 class GreetingServiceImpl(
-    private val csvFileReader: CsvFileReader,
+    private val signalisationDataset: SignalisationDatasetRepository,
     private val geoJsonFileReader: GeoJsonFileReader,
     private val streetSegmentsRepository: StreetSegmentsRepository
 ) : GreetingService {
 
     override suspend fun greet(): HelloWorld {
 
-        val records = csvFileReader.read().map { record ->
+        val dataset = signalisationDataset.current()
+            ?: error("No SIGNALEC dataset loaded. Call POST /dataset/refresh first.")
 
-            val longitude = record["Longitude"]!!.toDouble()
-            val latitude = record["Latitude"]!!.toDouble()
+        val records = dataset.panels.map { panel ->
 
             Feature(
-                Point(longitude = longitude, latitude = latitude),
+                Point(longitude = panel.longitude, latitude = panel.latitude),
                 properties = JsonObject(
                     mapOf(
                         Pair(
                             "SCHEDULE",
-                            JsonPrimitive(record["DESCRIPTION_RPA"])
+                            JsonPrimitive(panel.text)
                         )
                     )
                 )
@@ -89,7 +89,6 @@ class GreetingServiceImpl(
     }
 
     fun distanceToLineString(point: Point, lineString: LineString): Double {
-        // Spatial K automatically finds the closest segment and returns the distance
         return distance(from = lineString, to = point).inMeters
     }
 
@@ -97,14 +96,11 @@ class GreetingServiceImpl(
         if (lines.isEmpty()) return null
 
         var closestLine: LineString? = null
-        // Spatial K's distance returns a type-safe Length object
         var minDistanceValue = Double.MAX_VALUE
 
         for (line in lines) {
-            // Turf's distance function natively handles Point-to-LineString geographic metrics
             val currentDistance = distance(from = line, to = target)
 
-            // Convert to a base scalar (meters) for evaluation
             val distanceInMeters = currentDistance.inMeters
 
             if (distanceInMeters < minDistanceValue) {

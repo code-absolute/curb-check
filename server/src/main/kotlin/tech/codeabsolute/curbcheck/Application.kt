@@ -5,6 +5,7 @@ import io.ktor.server.application.Application
 import io.ktor.server.netty.EngineMain
 import tech.codeabsolute.curbcheck.config.installKtorPlugins
 import tech.codeabsolute.curbcheck.di.coreDI
+import tech.codeabsolute.curbcheck.routing.datasetRouting
 import tech.codeabsolute.curbcheck.routing.greetingRouting
 import tech.codeabsolute.curbcheck.routing.helloWorldRouting
 import tech.codeabsolute.curbcheck.routing.swaggerRouting
@@ -27,4 +28,5 @@ fun Application.module() {
     swaggerRouting()
     helloWorldRouting()
     greetingRouting()
+    datasetRouting()
 }
