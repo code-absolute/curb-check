@@ -1,5 +1,11 @@
 This is a Kotlin Multiplatform project targeting Android, iOS, Web, Server.
 
+### Product documents
+
+- [docs/SPEC.md](./docs/SPEC.md) — normative behaviour of the first release
+- [docs/data-sources.md](./docs/data-sources.md) — datasets, coverage and known gaps
+- [docs/adr/](./docs/adr) — decisions and their rationale
+
 * [/app/iosApp](./app/iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
   you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
 
