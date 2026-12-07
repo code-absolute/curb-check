@@ -1,0 +1,10 @@
+{
+  "source": "https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant",
+  "file": "signalisation_stationnement.csv",
+  "downloaded": "2026-12-07",
+  "rows": 145352,
+  "reelPanels": 119017,
+  "distinctTexts": 1416,
+  "distinctCodes": 1428,
+  "poles": 89479
+}
