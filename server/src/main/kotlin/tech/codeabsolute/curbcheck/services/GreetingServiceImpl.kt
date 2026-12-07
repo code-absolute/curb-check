@@ -89,7 +89,6 @@ class GreetingServiceImpl(
     }
 
     fun distanceToLineString(point: Point, lineString: LineString): Double {
-        // Spatial K automatically finds the closest segment and returns the distance
         return distance(from = lineString, to = point).inMeters
     }
 
@@ -97,14 +96,11 @@ class GreetingServiceImpl(
         if (lines.isEmpty()) return null
 
         var closestLine: LineString? = null
-        // Spatial K's distance returns a type-safe Length object
         var minDistanceValue = Double.MAX_VALUE
 
         for (line in lines) {
-            // Turf's distance function natively handles Point-to-LineString geographic metrics
             val currentDistance = distance(from = line, to = target)
 
-            // Convert to a base scalar (meters) for evaluation
             val distanceInMeters = currentDistance.inMeters
 
             if (distanceInMeters < minDistanceValue) {

@@ -2,7 +2,6 @@ package tech.codeabsolute.curbcheck.domain.models
 
 import kotlinx.serialization.Serializable
 
-/** What the app currently holds, without exposing the panels themselves. */
 @Serializable
 data class DatasetStatus(
     val loaded: Boolean,
@@ -12,7 +11,6 @@ data class DatasetStatus(
     val loadedAt: String? = null,
 )
 
-/** Summary of one download-and-parse run. */
 @Serializable
 data class DatasetRefreshResult(
     val panels: Int,

@@ -11,7 +11,7 @@ import java.time.Duration
  * Downloads the live extract from the city's open-data portal.
  *
  * The portal rejects the default curl/Java user agents, so a product
- * User-Agent is sent. The response body is handed back as a stream.
+ * User-Agent is sent.
  */
 class MontrealSignalisationCsvSource(
     private val url: String = DEFAULT_URL,

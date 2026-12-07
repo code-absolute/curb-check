@@ -5,7 +5,6 @@ import com.jsoizo.kotlincsv.reader.read
 import tech.codeabsolute.curbcheck.domain.models.SignalisationPanel
 import java.io.InputStream
 
-/** The panels kept from the extract and how many CSV rows were read. */
 data class ParsedSignalisation(
     val panels: List<SignalisationPanel>,
     val sourceRows: Int,
@@ -15,8 +14,7 @@ data class ParsedSignalisation(
  * Transforms the SIGNALEC CSV into [SignalisationPanel]s.
  *
  * The stream is consumed row by row, so the raw CSV is never materialized
- * as a whole. Rows that are not `Réel` (planned, removed, archived) and rows
- * without coordinates are dropped.
+ * as a whole.
  */
 class SignalisationCsvParser {
 

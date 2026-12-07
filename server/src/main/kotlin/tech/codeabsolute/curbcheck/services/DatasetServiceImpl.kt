@@ -14,11 +14,8 @@ import tech.codeabsolute.curbcheck.repositories.SignalisationDatasetRepository
 import java.time.Instant
 
 /**
- * Refreshes the in-memory SIGNALEC dataset.
- *
- * The download stream is closed as soon as parsing finishes, so the raw CSV
- * lives only for the duration of one refresh. Refreshes are serialized: a
- * second call waits for the first instead of downloading twice.
+ * Refreshes are serialized, so a second call waits for the first instead of
+ * downloading twice; the download stream is closed as soon as parsing ends.
  */
 class DatasetServiceImpl(
     private val source: SignalisationCsvSource,
