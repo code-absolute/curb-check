@@ -7,12 +7,6 @@ import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
 
-/**
- * Downloads the live extract from the city's open-data portal.
- *
- * The portal rejects the default curl/Java user agents, so a product
- * User-Agent is sent.
- */
 class MontrealSignalisationCsvSource(
     private val url: String = DEFAULT_URL,
     private val httpClient: HttpClient = HttpClient.newBuilder()

@@ -2,7 +2,6 @@ package tech.codeabsolute.curbcheck.domain.models
 
 import java.time.Instant
 
-/** The parsed SIGNALEC extract held in memory. */
 data class SignalisationDataset(
     val panels: List<SignalisationPanel>,
     val sourceRows: Int,

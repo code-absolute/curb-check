@@ -10,12 +10,6 @@ data class ParsedSignalisation(
     val sourceRows: Int,
 )
 
-/**
- * Transforms the SIGNALEC CSV into [SignalisationPanel]s.
- *
- * The stream is consumed row by row, so the raw CSV is never materialized
- * as a whole.
- */
 class SignalisationCsvParser {
 
     fun parse(input: InputStream): ParsedSignalisation =
