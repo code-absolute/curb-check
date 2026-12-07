@@ -9,7 +9,7 @@ Checked against the open-data portal on 2026-12-04. The first table is what the 
 | [Signalisation (stationnement sur rue)](https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant) | Every parking sign panel: rule text, arrow, pole id, coordinates, state | Pole points | Daily | CC-BY 4.0 |
 | [Vignettes de stationnement](https://donnees.montreal.ca/dataset/vignettes-stationnement) | Permit issuance history: 238 sectors, borough-local numbers | **None** | Weekly | CC-BY 4.0 |
 
-Current extract: 145,334 rows, 118,971 `Réel`, 89,445 poles. The permit file has no geometry and the signage file has no sector number, so the two cannot be joined; see ADR 0004.
+Current extract: 145,334 rows, 118,971 `Réel`, 89,445 poles; the dataset updates daily, so counts move. The app downloads the extract on demand (`POST /dataset/refresh`) and keeps only the parsed panels in memory: no CSV is committed to the repository. The permit file has no geometry and the signage file has no sector number, so the two cannot be joined; see ADR 0004.
 
 ## Adjacent layers, not in the first dataset
 
