@@ -29,7 +29,3 @@ GoogleService-Info.plist
 *.jks
 *.keystore
 *.p12
-
-# large data extracts - downloaded on demand, never committed
-server/src/main/resources/signalisation_stationnement.csv
-server/src/main/resources/mtl_geojson.json
